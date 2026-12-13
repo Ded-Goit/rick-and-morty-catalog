@@ -1,0 +1,134 @@
+.dialog {
+  width: min(720px, calc(100% - 32px));
+  max-width: none;
+  max-height: calc(100dvh - 32px);
+  padding: 0;
+  /* Scrolling happens in .content, so presses on its scrollbar never target the <dialog>. */
+  overflow: hidden;
+  /* Transparent, but drawn in forced-colours mode so the dialog keeps an edge. */
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: 0 12px 40px var(--color-shadow);
+}
+
+.dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.dialog::backdrop {
+  background: rgb(0 0 0 / 0.6);
+}
+
+/* Fills the dialog and scrolls when taller than it, so clicks inside never target the <dialog>. */
+.content {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: auto;
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 45vh;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  padding: 20px 20px 24px;
+}
+
+.name {
+  margin: 0;
+  /* Room for the close button when there is no image above the name. */
+  padding-right: 60px;
+  font-size: 1.6rem;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.details {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+}
+
+.row {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.label {
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+}
+
+.value {
+  margin: 0;
+  font-size: 1rem;
+  overflow-wrap: anywhere;
+}
+
+/*
+ * Same palette as the "Try again" button. Positioned against the <dialog> (a modal dialog
+ * is position: fixed), not the scrolling .content, so it never scrolls away. 24px from
+ * the right keeps it clear of .content's scrollbar where scrollbars take up space.
+ */
+.close {
+  position: absolute;
+  top: 12px;
+  right: 24px;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background: var(--color-surface);
+  color: inherit;
+  font: inherit;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.close:hover {
+  background: var(--color-surface-hover);
+}
+
+.close:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* Wider screens: photo on the left, details on the right. */
+@media (min-width: 600px) {
+  .content {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+
+  .image {
+    flex-shrink: 0;
+    width: 280px;
+    max-height: none;
+  }
+
+  .body {
+    flex: 1;
+    padding: 24px;
+  }
+}

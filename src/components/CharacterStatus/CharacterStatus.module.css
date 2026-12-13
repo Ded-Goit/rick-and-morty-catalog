@@ -1,0 +1,25 @@
+.status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+
+.dot {
+  flex-shrink: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.alive {
+  background: var(--color-status-alive);
+}
+
+.dead {
+  background: var(--color-status-dead);
+}
+
+.unknown {
+  background: var(--color-status-unknown);
+}

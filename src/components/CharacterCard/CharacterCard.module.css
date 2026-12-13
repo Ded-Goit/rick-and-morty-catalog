@@ -1,4 +1,9 @@
+.root {
+  height: 100%;
+}
+
 .card {
+  position: relative;
   display: flex;
   flex-direction: column;
   height: 100%;
@@ -6,6 +11,15 @@
   border-radius: 12px;
   background: var(--color-surface);
   box-shadow: 0 4px 12px var(--color-shadow);
+  cursor: pointer;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.root:hover .card {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px var(--color-shadow);
 }
 
 .image {
@@ -30,38 +44,57 @@
   overflow-wrap: anywhere;
 }
 
+/* Looks like the heading text; the whole card is its click target. */
+.trigger {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.trigger::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.trigger:focus-visible {
+  outline: none;
+}
+
+/* The focus ring goes around the whole card, not just the name. */
+.trigger:focus-visible::after {
+  outline: 2px solid var(--color-focus);
+  outline-offset: -2px;
+  border-radius: 12px;
+}
+
 .status,
 .species {
   margin: 0;
   font-size: 0.95rem;
 }
 
-.status {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-weight: 600;
-}
-
 .species {
   color: var(--color-text-muted);
 }
 
-.dot {
-  flex-shrink: 0;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
+@media (forced-colors: active) {
+  .trigger:focus-visible::after {
+    outline-color: CanvasText;
+  }
 }
 
-.alive {
-  background: var(--color-status-alive);
-}
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
 
-.dead {
-  background: var(--color-status-dead);
-}
-
-.unknown {
-  background: var(--color-status-unknown);
+  .root:hover .card {
+    transform: none;
+  }
 }

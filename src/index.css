@@ -76,3 +76,13 @@ img {
   white-space: nowrap;
   border: 0;
 }
+
+/*
+ * No page scrolling behind an open modal dialog. The padding takes the place of the
+ * hidden scrollbar (width measured by CharacterModal), so the page does not shift
+ * sideways and the backdrop still covers the whole viewport.
+ */
+:root:has(dialog[open]) {
+  overflow: hidden;
+  padding-right: var(--scrollbar-width, 0px);
+}

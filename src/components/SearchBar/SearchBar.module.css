@@ -7,23 +7,23 @@
   display: block;
   width: 100%;
   padding: 12px 16px;
-  /* #8a8c92: 4.68:1 against the page, 3.18:1 against the field (WCAG 1.4.11 needs 3:1). */
-  border: 1px solid #8a8c92;
+  /* Border contrast for both themes is listed in src/index.css (WCAG 1.4.11 needs 3:1). */
+  border: 1px solid var(--color-border);
   border-radius: 12px;
-  background: #3c3e44;
+  background: var(--color-surface);
   color: inherit;
   font: inherit;
   font-size: 1rem;
-  box-shadow: 0 4px 12px rgb(0 0 0 / 0.3);
+  box-shadow: 0 4px 12px var(--color-shadow);
 }
 
-/* #b4b6bb: 5.27:1 against the field (WCAG 1.4.3 needs 4.5:1). */
+/* Muted text keeps >= 4.5:1 against the field in both themes (WCAG 1.4.3). */
 .input::placeholder {
-  color: #b4b6bb;
+  color: var(--color-text-muted);
   opacity: 1;
 }
 
 .input:focus-visible {
-  outline: 2px solid #55cc44;
+  outline: 2px solid var(--color-focus);
   outline-offset: 2px;
 }

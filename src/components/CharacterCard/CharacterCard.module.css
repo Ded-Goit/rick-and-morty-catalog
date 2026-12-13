@@ -4,8 +4,8 @@
   height: 100%;
   overflow: hidden;
   border-radius: 12px;
-  background: #3c3e44;
-  box-shadow: 0 4px 12px rgb(0 0 0 / 0.3);
+  background: var(--color-surface);
+  box-shadow: 0 4px 12px var(--color-shadow);
 }
 
 .image {
@@ -44,7 +44,7 @@
 }
 
 .species {
-  color: #b4b6bb;
+  color: var(--color-text-muted);
 }
 
 .dot {
@@ -55,13 +55,13 @@
 }
 
 .alive {
-  background: #55cc44;
+  background: var(--color-status-alive);
 }
 
 .dead {
-  background: #d63d2e;
+  background: var(--color-status-dead);
 }
 
 .unknown {
-  background: #9e9e9e;
+  background: var(--color-status-unknown);
 }

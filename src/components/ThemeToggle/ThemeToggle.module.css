@@ -1,0 +1,102 @@
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 36px;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Same hover fill as the "Try again" button. */
+.toggle:hover {
+  background: var(--color-surface-hover);
+}
+
+.toggle:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.track {
+  position: relative;
+  flex-shrink: 0;
+  width: 44px;
+  height: 24px;
+  border-radius: 999px;
+  background: var(--color-border);
+  transition: background-color 0.2s ease;
+}
+
+.thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  /* >= 3:1 against both track states in both themes; values in src/index.css. */
+  background: var(--color-switch-thumb);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.35);
+  transition: transform 0.2s ease;
+}
+
+.toggle[aria-checked='true'] .track {
+  background: var(--color-accent);
+}
+
+.toggle[aria-checked='true'] .thumb {
+  transform: translateX(20px);
+}
+
+/*
+ * Forced colours (e.g. Windows contrast themes) replace backgrounds and drop
+ * shadows, which would make the track and thumb vanish. Draw them with system
+ * colours instead: outlined track with a solid thumb when off, filled
+ * Highlight track with a contrasting thumb when on.
+ */
+@media (forced-colors: active) {
+  .track,
+  .thumb {
+    forced-color-adjust: none;
+  }
+
+  .track {
+    border: 1px solid CanvasText;
+    background: Canvas;
+  }
+
+  /* The 1px border shrinks the track's inner box, so pull the thumb in by 1px. */
+  .thumb {
+    top: 2px;
+    left: 2px;
+    background: CanvasText;
+    box-shadow: none;
+  }
+
+  .toggle[aria-checked='true'] .track {
+    border-color: Highlight;
+    background: Highlight;
+  }
+
+  .toggle[aria-checked='true'] .thumb {
+    background: HighlightText;
+  }
+
+  .toggle:focus-visible {
+    outline: 2px solid CanvasText;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track,
+  .thumb {
+    transition: none;
+  }
+}
